@@ -1,0 +1,49 @@
+name: DynamoDB Concurrency Lock
+description: Serialize GitHub workflow runs with an owner-checked DynamoDB mutex
+author: RunsOn
+branding:
+  icon: lock
+  color: orange
+inputs:
+  operation:
+    description: Acquire or release the lock
+    required: true
+  table:
+    description: DynamoDB table containing a string partition key named lock_key
+    required: true
+  lock-key:
+    description: Global mutex key shared by all contenders
+    required: true
+  github-token:
+    description: Token that can read workflow attempts for every contender repository
+    required: false
+  region:
+    description: AWS region containing the DynamoDB table
+    required: false
+    default: us-east-1
+  stale-grace-seconds:
+    description: Quarantine after a holder becomes terminal before takeover
+    required: false
+    default: "300"
+  poll-min-seconds:
+    description: Minimum retry delay while an active holder owns the lock
+    required: false
+    default: "10"
+  poll-max-seconds:
+    description: Maximum retry delay while an active holder owns the lock
+    required: false
+    default: "20"
+outputs:
+  acquired:
+    description: Whether acquisition completed
+  released:
+    description: Whether this invocation deleted the lock
+  recovered:
+    description: Whether acquisition replaced a terminal owner
+  owner-token:
+    description: Repository, workflow run, and attempt identity
+  wait-seconds:
+    description: Total time spent waiting during acquisition
+runs:
+  using: node24
+  main: dist/index.js

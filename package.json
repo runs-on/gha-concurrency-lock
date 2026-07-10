@@ -1,0 +1,32 @@
+{
+  "name": "gha-concurrency-lock",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A DynamoDB-backed cross-workflow mutex for GitHub Actions",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/runs-on/gha-concurrency-lock.git"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "package": "ncc build src/index.ts -o dist --minify",
+    "test": "tsx --test test/*.test.ts",
+    "all": "npm run build && npm test && npm run package"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@actions/core": "^3.0.1",
+    "@actions/github": "^9.1.1",
+    "@aws-sdk/client-dynamodb": "^3.1084.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "@vercel/ncc": "^0.44.1",
+    "tsx": "^4.23.0",
+    "typescript": "^5.9.3"
+  }
+}
